@@ -2,7 +2,8 @@ import java.util.Properties
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.plugin.compose") }
 fun props(name: String) = Properties().apply { rootProject.file(name).takeIf { it.exists() }?.inputStream()?.use { load(it) } }
 val ks = props("keystore.properties")          // 없으면 디버그 키로 서명한다
-val modelServer = props("local.properties").getProperty("model.server", "")   // 앱에 미리 채울 모델 서버 주소
+val modelServer = props("local.properties").getProperty("model.server",
+    "https://huggingface.co/Tommyksjw82/DreamLite2-mobile-android-onnx/resolve/main/DreamLite2-android-model-v1.bin")   // 앱에 미리 채울 모델 주소
 android {
     namespace = "dev.dreamlite.studio"
     compileSdk = 37
@@ -10,8 +11,8 @@ android {
         applicationId = "dev.dreamlite.studio"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         buildConfigField("String", "MODEL_SERVER", "\"$modelServer\"")
         ndk { abiFilters += "arm64-v8a" }
     }

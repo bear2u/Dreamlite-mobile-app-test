@@ -18,7 +18,7 @@ ByteDance **DreamLite2-mobile**을 안드로이드 폰 안에서 직접 돌려 �
 
 - 안드로이드 10(API 29) 이상, arm64 폰. 메모리 8GB 이상 권장
 - 빌드: JDK 17 이상, Android SDK 37 (macOS·Linux. `gradlew.bat`은 없습니다)
-- **모델 묶음 파일(약 1.4GB)**. 이 저장소에는 들어 있지 않습니다. 아래를 보세요.
+- 모델 묶음(약 1.4GB)은 앱이 첫 실행 때 허깅페이스에서 받습니다.
 
 ## 빌드
 
@@ -26,7 +26,7 @@ ByteDance **DreamLite2-mobile**을 안드로이드 폰 안에서 직접 돌려 �
 
 ```properties
 sdk.dir=/path/to/Android/sdk
-# 선택: 첫 화면에 미리 채울 모델 서버 주소
+# 선택: 모델을 다른 곳에서 받을 때만
 model.server=http://192.168.0.10:8000
 ```
 
@@ -40,9 +40,9 @@ model.server=http://192.168.0.10:8000
 
 ## 모델 묶음
 
-앱은 첫 실행 때 `<서버 주소>/download/DreamLite2-android-model-v1.bin`을 받습니다.
-`.bin`으로 끝나는 파일 링크 전체를 적으면 그 주소에서 바로 받습니다(예: 허깅페이스의 `https://huggingface.co/<계정>/<저장소>/resolve/main/<파일>.bin`).
-이 파일과 모델 변환 스크립트는 저장소에 포함하지 않았으므로, **소스만으로는 이미지를 만들 수 없습니다.**
+앱은 첫 실행 때 허깅페이스 [Tommyksjw82/DreamLite2-mobile-android-onnx](https://huggingface.co/Tommyksjw82/DreamLite2-mobile-android-onnx)에서 `DreamLite2-android-model-v1.bin`을 받습니다.
+앱 첫 화면에서 주소를 바꿀 수 있습니다. `.bin`으로 끝나는 링크는 그대로 받고, 서버 주소만 적으면 `<주소>/download/DreamLite2-android-model-v1.bin`을 받습니다.
+모델 변환 스크립트는 이 저장소에 없습니다.
 
 묶음은 `"DLPK"` 4바이트, 머리말 길이(리틀 엔디언 uint32), JSON 머리말, 파일 내용을 차례로 이은 형식입니다.
 

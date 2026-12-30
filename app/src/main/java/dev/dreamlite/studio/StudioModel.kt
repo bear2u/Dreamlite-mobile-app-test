@@ -36,7 +36,7 @@ class StudioModel(app: Application) : AndroidViewModel(app) {
     val ramGb = ActivityManager.MemoryInfo().also { app.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.totalMem / 1e9
 
     var ready by mutableStateOf(models.ready)
-    var server by mutableStateOf(prefs.getString("server", null) ?: BuildConfig.MODEL_SERVER)
+    var server by mutableStateOf(prefs.getString("modelUrl", null) ?: BuildConfig.MODEL_SERVER)
     var downloading by mutableStateOf(false)
     var got by mutableStateOf(0L to 0L)
 
@@ -64,9 +64,9 @@ class StudioModel(app: Application) : AndroidViewModel(app) {
 
     fun download() {
         if (downloading) return
-        if (server.isBlank()) { message = "모델 파일이 있는 서버 주소를 적어 주세요"; return }
+        if (server.isBlank()) { message = "모델 주소를 적어 주세요"; return }
         val url = server.trim().trimEnd('/').let { if (it.startsWith("http")) it else "http://$it" }
-        prefs.edit().putString("server", url).apply(); server = url
+        prefs.edit().putString("modelUrl", url).apply(); server = url
         downloading = true; stopDownload = false; message = null
         viewModelScope.launch(Dispatchers.IO) {
             try {

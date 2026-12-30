@@ -72,7 +72,7 @@ private fun Setup(vm: StudioModel) = Column(Modifier.fillMaxSize().verticalScrol
             Line("폰 메모리", "%.0fGB".format(vm.ramGb))
         }
     }
-    OutlinedTextField(vm.server, { vm.server = it }, Modifier.fillMaxWidth(), enabled = !vm.downloading, singleLine = true, label = { Text("다운로드 사이트 주소") })
+    OutlinedTextField(vm.server, { vm.server = it }, Modifier.fillMaxWidth(), enabled = !vm.downloading, singleLine = true, label = { Text("모델 주소") })
     if (vm.downloading) {
         val (a, b) = vm.got
         LinearProgressIndicator({ if (b == 0L) 0f else a.toFloat() / b }, Modifier.fillMaxWidth())

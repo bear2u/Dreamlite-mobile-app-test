@@ -3,6 +3,10 @@
 ByteDance **DreamLite2-mobile**을 안드로이드 폰 안에서 직접 돌려 이미지를 만들고 고치는 네이티브 앱입니다.
 모델을 한 번 받아 두면 인터넷 없이 동작합니다. 시험용으로 만든 앱입니다.
 
+- 📱 **앱 받기:** [GitHub Releases](https://github.com/bear2u/Dreamlite-mobile-app-test/releases/latest)
+- 🤗 **모델(허깅페이스):** [Tommyksjw82/DreamLite2-mobile-android-onnx](https://huggingface.co/Tommyksjw82/DreamLite2-mobile-android-onnx)
+- 원본 모델: [ByteDance/DreamLite2](https://huggingface.co/ByteDance/DreamLite2)
+
 | 만들기 | 그려서 고치기 | 한국어 입력 |
 |---|---|---|
 | ![만들기](docs/make.jpg) | ![편집](docs/edit.jpg) | ![한국어](docs/korean.jpg) |

@@ -11,8 +11,8 @@ android {
         applicationId = "dev.dreamlite.studio"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.0"
         buildConfigField("String", "MODEL_SERVER", "\"$modelServer\"")
         ndk { abiFilters += "arm64-v8a" }
     }
